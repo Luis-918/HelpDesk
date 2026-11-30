@@ -1,0 +1,384 @@
+/*CONFIGURAÇÕES GERAIS*/
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body{
+    background: #f5f5f5;
+    color: #111;
+}
+
+
+/*CABEÇALHO*/
+
+.topo{
+    min-height: 90px;
+    background: linear-gradient(90deg, #19477f, #2869bd);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 30px;
+    color: white;
+}
+
+.logo{
+    font-size: 19px;
+    font-weight: bold;
+}
+
+.logo span{
+    color: #00c5ee;
+}
+
+nav{
+    display: flex;
+    gap: 35px;
+}
+
+nav a{
+    color: white;
+    text-decoration: none;
+    padding: 14px 22px;
+    border-radius: 15px;
+    border: 1px solid #4785d8;
+    font-size: 12px;
+}
+
+nav a.ativo{
+    background: #397be0;
+    box-shadow: 1px 3px 5px #17477e;
+}
+
+.usuario{
+    background: #2866b5;
+    padding: 12px;
+    border-radius: 25px;
+}
+
+
+/*CONTEÚDO PRINCIPAL*/
+
+.conteudo{
+    display: grid;
+    grid-template-columns: 3fr 1.15fr;
+    gap: 25px;
+    padding: 30px 20px;
+    min-height: 510px;
+}
+
+
+/*PAINEL DE CHAMADOS*/
+
+.painel-chamados, .painel-funcionarios{
+    background: white;
+    border: 1px solid #999;
+    border-radius: 25px;
+    box-shadow: 3px 4px 5px #aaa;
+    padding: 20px;
+}
+
+
+/*TÍTULO DOS CHAMADOS*/
+
+.titulo-painel{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 10% 8px;
+}
+
+.titulo-painel h1{
+    font-size: 25px;
+}
+
+.icone{
+    background: #071d48;
+    color: white;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    font-size: 21px;
+}
+
+.painel-chamados hr{
+    border: 0;
+    border-top: 1px solid #aaa;
+    margin: 5px 10% 10px;
+}
+
+
+/*CARTÕES DE CHAMADOS*/
+
+.chamado{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border: 1px solid #999;
+    border-radius: 25px;
+    padding: 10px 15px;
+    margin: 8px 5%;
+    min-height: 83px;
+    box-shadow: 1px 2px 4px #bbb;
+}
+
+
+/*CORES DOS CHAMADOS*/
+
+.chamado.resolvido{
+    border-color: #20d84b;
+}
+
+.chamado.andamento{
+    border-color: #397be0;
+}
+
+.chamado.aguardando{
+    border-color: #999;
+}
+
+
+/*INFORMAÇÕES DO CHAMADO*/
+
+.informacoes{
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    flex: 1;
+}
+
+.informacoes strong{
+    font-size: 11px;
+}
+
+.informacoes p{
+    font-size: 11px;
+}
+
+.informacoes small{
+    font-size: 9px;
+    color: #888;
+}
+
+.informacoes .data{
+    margin-top: 2px;
+}
+
+
+/*STATUS*/
+
+.status{
+    display: inline-block;
+    width: fit-content;
+    border-radius: 20px;
+    padding: 3px 10px;
+    font-size: 9px;
+    font-weight: bold;
+}
+
+.concluido{
+    background: #20d84b;
+}
+
+.em-andamento{
+    background: #397be0;
+    color: white;
+}
+
+.aguardando-status{
+    background: #aaa;
+}
+
+
+/*RESPONSÁVEL PELO CHAMADO*/
+
+.responsavel{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-width: 115px;
+}
+
+.responsavel span{
+    font-size: 9px;
+    color: #888;
+    text-align: center;
+}
+
+.responsavel button{
+    background: white;
+    border: 1px solid #999;
+    border-radius: 20px;
+    padding: 4px 18px;
+    font-size: 10px;
+    cursor: pointer;
+    box-shadow: 1px 2px 3px #ccc;
+}
+
+.responsavel button:hover{
+    background: #2869bd;
+    color: white;
+}
+
+
+/*PAGINAÇÃO*/
+
+.paginacao{
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin: 5px 10% 0;
+}
+
+.paginacao a{
+    color: #333;
+    text-decoration: none;
+    font-size: 10px;
+}
+
+
+/*PAINEL DE FUNCIONÁRIOS*/
+
+.painel-funcionarios h2{
+    font-size: 22px;
+    text-align: center;
+    margin-bottom: 18px;
+}
+
+
+/*CARTÕES DOS FUNCIONÁRIOS*/
+
+.funcionario {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border: 1px solid;
+    border-radius: 25px;
+    padding: 9px 12px;
+    margin-bottom: 8px;
+    min-height: 49px;
+    box-shadow: 1px 2px 4px #bbb;
+}
+
+.funcionario strong{
+    font-size: 10px;
+    font-weight: normal;
+}
+
+.funcionario span{
+    font-size: 10px;
+    margin-top: 3px;
+}
+
+
+/*FUNCIONÁRIO DISPONÍVEL*/
+
+.funcionario.disponivel{
+    border-color: #20d84b;
+}
+
+
+/*FUNCIONÁRIO EM ATENDIMENTO*/
+
+.funcionario.atendimento{
+    border-color: #ff3333;
+}
+
+
+/*RODAPÉ*/
+
+footer{
+    height: 90px;
+    background: linear-gradient(90deg, #19477f, #2869bd);
+}
+
+
+/*RESPONSIVIDADE*/
+
+@media (max-width: 900px){
+
+    .conteudo{
+        grid-template-columns: 1fr;
+    }
+
+    .topo{
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    nav{
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .painel-funcionarios{
+        max-width: 100%;
+    }
+
+}
+
+
+@media (max-width: 600px){
+
+    .titulo-painel{
+        margin: 0 0 10px;
+    }
+
+    .titulo-painel h1{
+        font-size: 22px;
+    }
+
+    .chamado{
+        margin: 8px 0;
+        padding: 10px;
+    }
+
+    .responsavel{
+        min-width: 85px;
+    }
+
+    .informacoes strong{
+        font-size: 9px;
+    }
+
+    .informacoes small{
+        font-size: 8px;
+    }
+
+    .painel-chamados, .painel-funcionarios{
+        padding: 15px;
+        border-radius: 22px;
+    }
+
+    nav a{
+        padding: 10px;
+    }
+
+}
+
+
+@media (max-width: 400px) {
+
+    .chamado{
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .responsavel{
+        width: 100%;
+        flex-direction: row;
+        justify-content: flex-end;
+    }
+
+    .topo{
+        padding: 15px;
+    }
+
+}

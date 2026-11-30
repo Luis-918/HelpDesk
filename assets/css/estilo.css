@@ -1,0 +1,248 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body{
+    background: #f5f5f5;
+    color: #111;
+}
+
+.topo{
+    min-height: 90px;
+    background: linear-gradient(90deg, #19477f, #2869bd);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 30px;
+    color: white;
+}
+
+.logo{
+    font-size: 19px;
+    font-weight: bold;
+}
+
+.logo span{
+    color: #00c5ee;
+}
+
+nav{
+    display: flex;
+    gap: 35px;
+}
+
+nav a{
+    color: white;
+    text-decoration: none;
+    padding: 14px 22px;
+    border-radius: 15px;
+    border: 1px solid #4785d8;
+    font-size: 12px;
+}
+
+nav a.ativo{
+    background: #397be0;
+}
+
+.usuario{
+    background: #2866b5;
+    padding: 12px;
+    border-radius: 25px;
+}
+
+.conteudo{
+    display: grid;
+    grid-template-columns: 3fr 1.15fr;
+    gap: 25px;
+    padding: 30px 20px;
+    min-height: 510px;
+}
+
+.formulario, .painel{
+    background: white;
+    border: 1px solid #777;
+    border-radius: 40px;
+    box-shadow: 3px 4px 5px #aaa;
+    padding: 25px;
+}
+
+.titulo{
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.icone{
+    background: #071d48;
+    color: white;
+    border-radius: 50%;
+    width: 70px;
+    height: 70px;
+    display: grid;
+    place-items: center;
+    font-size: 30px;
+}
+
+.titulo h1{
+    font-size: 32px;
+    margin-bottom: 7px;
+}
+
+.titulo p{
+    font-size: 13px;
+}
+
+hr{
+    border: 0;
+    border-top: 1px solid #aaa;
+    margin: 10px 7% 12px;
+}
+
+form{
+    max-width: 540px;
+    margin: auto;
+}
+
+form label{
+    display: block;
+    font-weight: bold;
+    margin: 12px 0 5px;
+}
+
+form select, form textarea, form input[type="file"]{
+    width: 100%;
+    border: 1px solid #aaa;
+    border-radius: 10px;
+    padding: 10px;
+    font-size: 15px;
+    box-shadow: 1px 2px 4px #ccc;
+}
+
+form textarea{
+    height: 135px;
+    resize: vertical;
+}
+
+form button{
+    display: block;
+    margin: 12px auto 0;
+    background: #06377e;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 13px 30px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+form button:hover{
+    background: #2869bd;
+}
+
+.painel h2{
+    font-size: 29px;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.chamado{
+    border: 1px solid #999;
+    border-radius: 35px;
+    padding: 15px;
+    margin-bottom: 10px;
+    min-height: 105px;
+    position: relative;
+    box-shadow: 1px 2px 4px #bbb;
+}
+
+.chamado strong{
+    display: block;
+    text-align: right;
+    font-size: 14px;
+}
+
+.chamado p{
+    font-size: 12px;
+    margin-top: 10px;
+}
+
+.chamado small{
+    font-size: 10px;
+    color: #888;
+}
+
+.status{
+    border-radius: 20px;
+    padding: 5px 10px;
+    font-size: 11px;
+    display: inline-block;
+}
+
+.aguardando{
+    background: #aaa;
+}
+
+.concluido{
+    background: #20d84b;
+}
+
+.resolvido{
+    border-color: #20d84b;
+}
+
+.chamado button{
+    float: right;
+    padding: 5px 20px;
+    border-radius: 20px;
+    background: white;
+    border: 1px solid #888;
+    cursor: pointer;
+}
+
+footer{
+    height: 90px;
+    background: linear-gradient(90deg, #19477f, #2869bd);
+}
+
+/*Responsividade*/
+
+@media (max-width: 900px){
+    .conteudo{
+        grid-template-columns: 1fr;
+    }
+
+    .topo{
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    nav{
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+}
+
+@media (max-width: 500px){
+    .titulo h1{
+        font-size: 23px;
+    }
+
+    .titulo p{
+        font-size: 11px;
+    }
+
+    .formulario, .painel{
+        padding: 18px;
+        border-radius: 25px;
+    }
+
+    nav a{
+        padding: 10px;
+    }
+}
