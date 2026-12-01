@@ -23,7 +23,7 @@
             <a href="teste2.php" class="ativo">▣ MEUS CHAMADOS</a>
             <a href="sobre.php">ⓘ SOBRE</a>
         </nav>
-        <div class="usuario">👤 Olá, Lucas ⌄</div>
+        <div class="usuario">👤 Olá, Funcionário ⌄</div>
     </header>
 
 

@@ -1,0 +1,417 @@
+/*CONFIGURAÇÕES GERAIS*/
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body{
+    background: #f5f5f5;
+    color: #111;
+}
+
+
+/*CABEÇALHO*/
+
+.topo{
+    min-height: 90px;
+    background: linear-gradient(90deg, #19477f, #2869bd);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 30px;
+    color: white;
+}
+
+.logo{
+    font-size: 19px;
+    font-weight: bold;
+}
+
+.logo span{
+    color: #00c5ee;
+}
+
+nav{
+    display: flex;
+    gap: 35px;
+}
+
+nav a{
+    color: white;
+    text-decoration: none;
+    padding: 14px 22px;
+    border-radius: 15px;
+    border: 1px solid #4785d8;
+    font-size: 12px;
+}
+
+nav a.ativo{
+    background: #397be0;
+    box-shadow: 1px 3px 5px #17477e;
+}
+
+.usuario{
+    background: #2866b5;
+    padding: 12px;
+    border-radius: 25px;
+}
+
+
+/*CONTEÚDO PRINCIPAL*/
+
+.conteudo{
+    display: grid;
+    grid-template-columns: 3fr 1.15fr;
+    gap: 25px;
+    padding: 25px 30px 40px;
+    min-height: 514px;
+}
+
+
+/*PAINÉIS*/
+
+.painel-aceitar, .painel-pendentes{
+    background: white;
+    border: 1px solid #999;
+    border-radius: 40px;
+    box-shadow: 3px 4px 5px #aaa;
+}
+
+
+/*PAINEL PRINCIPAL*/
+
+.painel-aceitar{
+    padding: 5px 25px 20px;
+}
+
+
+/*TÍTULO*/
+
+.titulo-painel{
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin: 0 13% 10px;
+}
+
+.titulo-painel h1{
+    font-size: 30px;
+    margin-bottom: 5px;
+}
+
+.titulo-painel p{
+    font-size: 12px;
+    color: #333;
+}
+
+.icone{
+    background: #071d48;
+    color: white;
+    border-radius: 50%;
+    width: 70px;
+    height: 70px;
+    display: grid;
+    place-items: center;
+    font-size: 30px;
+    flex-shrink: 0;
+}
+
+.painel-aceitar hr{
+    border: 0;
+    border-top: 1px solid #aaa;
+    margin: 25px 7% 10px;
+}
+
+
+/*CAMPOS*/
+
+.campo{
+    width: 70%;
+    margin: 10px auto;
+}
+
+.campo label{
+    display: block;
+    font-size: 15px;
+    font-weight: bold;
+    margin: 0 0 5px 8px;
+}
+
+
+/*SELECT E INPUT*/
+
+.campo select, .campo input {
+    width: 100%;
+    height: 27px;
+    border: 1px solid #aaa;
+    border-radius: 10px;
+    padding: 3px 10px;
+    font-size: 14px;
+    font-weight: bold;
+    background: white;
+    box-shadow: 1px 3px 4px #bbb;
+    outline: none;
+}
+
+
+/*DESCRIÇÃO*/
+
+.campo-descricao{
+    position: relative;
+    margin-top: 22px;
+}
+
+.campo-descricao textarea{
+    width: 100%;
+    height: 137px;
+    border: 1px solid #aaa;
+    border-radius: 11px;
+    padding: 10px 15px 10px 60px;
+    font-size: 14px;
+    resize: none;
+    box-shadow: 1px 3px 4px #bbb;
+    outline: none;
+    background: white;
+    color: #111;
+}
+
+.icone-descricao{
+    position: absolute;
+    top: 10px;
+    left: 22px;
+    font-size: 20px;
+    font-weight: bold;
+    color: black;
+}
+
+
+/*BOTÕES*/
+
+.botoes{
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 27px;
+    width: 80%;
+    margin: 12px auto 0;
+}
+
+.botoes button{
+    min-width: 175px;
+    height: 40px;
+    padding: 0 13px;
+    color: white;
+    border: none;
+    border-radius: 13px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 1px 3px 4px #aaa;
+}
+
+
+/*RECUSAR*/
+
+.btn-recusar{
+    background: #ff211b;
+}
+
+.btn-recusar:hover{
+    background: #d71914;
+}
+
+
+/*ACEITAR*/
+
+.btn-aceitar{
+    background: #24df48;
+}
+
+.btn-aceitar:hover{
+    background: #19b837;
+}
+
+
+/*PAINEL PENDENTES*/
+
+.painel-pendentes{
+    padding: 12px 0;
+}
+
+.painel-pendentes h2{
+    font-size: 30px;
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+
+/*CARTÕES*/
+
+.chamado-pendente{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    border: 1px solid #999;
+    border-radius: 40px;
+    padding: 12px 25px;
+    margin-bottom: 10px;
+    min-height: 103px;
+    box-shadow: 1px 3px 4px #bbb;
+}
+
+
+/*INFORMAÇÕES*/
+
+.informacoes{
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+    min-width: 0;
+}
+
+.informacoes strong{
+    font-size: 8px;
+    font-weight: normal;
+}
+
+.informacoes small{
+    font-size: 7px;
+    color: #888;
+}
+
+.informacoes .data{
+    margin-top: 3px;
+}
+
+
+/*STATUS*/
+
+.status{
+    display: inline-block;
+    width: fit-content;
+    background: #aaa;
+    border: 1px solid #888;
+    border-radius: 20px;
+    padding: 4px 10px;
+    font-size: 7px;
+    text-align: center;
+    box-shadow: 1px 2px 3px #bbb;
+}
+
+
+/*BOTÃO VER*/
+
+.btn-ver{
+    width: 68px;
+    height: 25px;
+    display: grid;
+    place-items: center;
+    background: white;
+    border: 1px solid #999;
+    border-radius: 20px;
+    font-size: 14px;
+    cursor: pointer;
+    box-shadow: 1px 2px 3px #bbb;
+}
+
+.btn-ver:hover{
+    background: #2869bd;
+    color: white;
+}
+
+
+/*RODAPÉ*/
+
+footer{
+    height: 90px;
+    background: linear-gradient(90deg, #19477f, #2869bd);
+}
+
+
+/*RESPONSIVIDADE*/
+
+@media (max-width: 900px){
+
+    .conteudo{
+        grid-template-columns: 1fr;
+    }
+
+    .topo{
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    nav{
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+}
+
+
+@media (max-width: 600px){
+
+    .topo{
+        padding: 15px;
+    }
+
+    nav a{
+        padding: 10px;
+    }
+
+    .conteudo{
+        padding: 20px 12px;
+    }
+
+    .painel-aceitar, .painel-pendentes{
+        padding: 15px;
+        border-radius: 22px;
+    }
+
+    .titulo-painel{
+        margin: 0 0 10px;
+        gap: 10px;
+    }
+
+    .titulo-painel h1{
+        font-size: 21px;
+    }
+
+    .titulo-painel p{
+        font-size: 10px;
+    }
+
+    .icone{
+        width: 55px;
+        height: 55px;
+        font-size: 24px;
+    }
+
+    .campo{
+        width: 95%;
+    }
+
+    .botoes{
+        width: 95%;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .botoes button{
+        width: 100%;
+    }
+
+    .chamado-pendente{
+        padding: 10px;
+    }
+
+    .painel-pendentes h2{
+        font-size: 25px;
+    }
+
+}

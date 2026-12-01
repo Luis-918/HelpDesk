@@ -7,7 +7,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LM Solutions - Chamados</title>
+    <title>LM Solutions - Abrir Chamado</title>
     <link rel="stylesheet" href="assets/css/estilo.css">
 </head>
 <body>
@@ -23,7 +23,7 @@
         <a href="sobre.php">ⓘ SOBRE</a>
     </nav>
 
-    <div class="usuario">👤 Olá, Lucas ⌄</div>
+    <div class="usuario">👤 Olá, Funcionário ⌄</div>
 </header>
 
 <main class="conteudo">

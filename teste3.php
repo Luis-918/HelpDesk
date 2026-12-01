@@ -24,7 +24,7 @@
             <a href="sobre.php">ⓘ SOBRE</a>
         </nav>
 
-        <div class="usuario">👤 Olá, Lucas ⌄</div>
+        <div class="usuario">👤 Olá, Administrador ⌄</div>
     </header>
 
 

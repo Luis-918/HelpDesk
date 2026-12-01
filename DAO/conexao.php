@@ -1,19 +1,21 @@
 <?php
     namespace HelpDesk\Projeto\DAO;
 
-    class conexao{
-        function conectar(){
+    class Conexao{
+        function conectarCliente(){
             try{
-                $conn = mysqli_connect('localhost','root','', 'helpdesk');
+                $conn = mysqli_connect('localhost','root','','clinica');
                 if($conn){
-                    echo "Conectado!";
+                    //echo "Conectado!";
                     return $conn;
                 }else{
                     echo "Conexão Falhou!";
-                }//fim do if
-            }catch(exception $erro){
-                echo "<br><br>Algo deu errado!<br>".$erro;
+                }
             }
-        }//fim do método Conectar
+            catch(Exception $erro)
+            {
+                echo "<br><br>Algo deu errado!<br><br>".$erro;
+            }
+        }//fim do método
     }//fim da classe
 ?>

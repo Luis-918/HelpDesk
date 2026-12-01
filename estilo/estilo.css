@@ -1,0 +1,44 @@
+/* Página Index */
+
+body{
+    background-image: url("../imagem fundo.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+/* Título principal ("Bem-Vindo!") */
+h1 {
+    color: #273e7e;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 45px;
+    font-weight: 700;
+    margin-bottom: 24px;
+}
+
+/* Botões do menu principal */
+button {
+    background-color: #fdfdfd;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 24px;
+    width: 240px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+button:hover {
+    background-color: #1445ce;
+}
+
+/* Link dentro do botão */
+button a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: bold;
+    display: block;
+}

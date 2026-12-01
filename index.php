@@ -6,17 +6,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Página Principal</title>
-    <link rel="stylesheet" href="css/estilo.css">
-</head>
+    <title>Help Desk</title>
+    <link rel="stylesheet" href="estilo/estilo.css">
+</head> 
 <body>
-    <h1>Bem-Vindo!</h1>
-    <button><a href="#">Cadastrar</a></button>
-    <button><a href="#">Atualizar</a></button>
-    <button><a href="#">Consultar</a></button>
-    <button><a href="#">Excluir</a></button><br><br>
+    <h1>Bem-Vindo!</h1><br><br><br>
+    <button><a href="Telas Clientes/cadastrarCliente.php">Cadastrar cliente</a></button><br><br>
+    <button><a href="Telas Clientes/consultarCliente.php">Consultar cliente</a></button><br><br>
+    <button><a href="Telas Clientes/atualizarCliente.php">Atualizar cliente</a></button><br><br>
+    <button><a href="Telas Clientes/excluirCliente.php">Excluir cliente</a></button><br><br>
+    <button><a href="Telas Funcionarios/cadastrarFuncionario.php">Cadastrar funcionário</a></button><br><br>
+    <button><a href="Telas Funcionarios/consultarFuncionario.php">Consultar funcionário</a></button><br><br>
+    <button><a href="Telas Funcionarios/atualizarFuncionario.php">Atualizar funcionário</a></button><br><br>
+    <button><a href="Telas Funcionarios/excluirFuncionario.php">Excluir funcionário</a></button><br><br>
 
-    <button><a href="teste.php">Teste</a></button>
+
+
+    <br><br><br><br><button><a href="teste1.php">Teste 1</a></button><br><br>
+    <button><a href="teste2.php">Teste 2</a></button><br><br>
+    <button><a href="teste2.1.php">Teste 2.1</a></button><br><br>
+    <button><a href="teste3.php">Teste 3</a></button><br><br>
+    <button><a href="teste4.php">Teste 4</a></button><br><br>
+
 
 </body>
 </html>
