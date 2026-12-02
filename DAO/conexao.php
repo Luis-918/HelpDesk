@@ -1,21 +1,20 @@
 <?php
-    namespace HelpDesk\Projeto\DAO;
+namespace HelpDesk\Projeto\DAO;
 
-    class Conexao{
-        function conectarCliente(){
-            try{
-                $conn = mysqli_connect('localhost','root','','clinica');
-                if($conn){
-                    //echo "Conectado!";
-                    return $conn;
-                }else{
-                    echo "Conexão Falhou!";
-                }
+class Conexao
+{
+    public function conectar()
+    {
+        try{
+            $conn = mysqli_connect('localhost', 'root', '', 'helpdesk');
+            if (!$conn) {
+                throw new \Exception('Falha na conexão: ' . mysqli_connect_error());
             }
-            catch(Exception $erro)
-            {
-                echo "<br><br>Algo deu errado!<br><br>".$erro;
-            }
-        }//fim do método
-    }//fim da classe
-?>
+            mysqli_set_charset($conn, 'utf8mb4');
+            return $conn;
+        } catch (\Exception $erro) {
+            echo "<br><br>Algo deu errado!<br><br>" . $erro->getMessage();
+            return null;
+        }
+    }
+}

@@ -21,12 +21,13 @@
     <button><a href="Telas Funcionarios/excluirFuncionario.php">Excluir funcionário</a></button><br><br>
 
 
-
-    <br><br><br><br><button><a href="teste1.php">Teste 1</a></button><br><br>
-    <button><a href="teste2.php">Teste 2</a></button><br><br>
-    <button><a href="teste2.1.php">Teste 2.1</a></button><br><br>
-    <button><a href="teste3.php">Teste 3</a></button><br><br>
+    <br><br><button><a href="teste3.php">Teste 3</a></button><br><br>
     <button><a href="teste4.php">Teste 4</a></button><br><br>
+
+    <br><br><button><a href="AbrirChamado.php">Abrir Chamado</a></button><br><br>
+    <button><a href="Chamados.php">Consultar Chamados</a></button><br><br>
+    <button><a href="#">Relatório de Chamado</a></button><br><br>
+    <button><a href="#">Aceitar Chamado</a></button><br><br>
 
 
 </body>

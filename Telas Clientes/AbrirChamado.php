@@ -1,5 +1,5 @@
 <?php
-    namespace HelpDesk\Projeto\Telas;
+    namespace HelpDesk\Projeto\TelasClientes;
 
     require_once('../DAO/conexao.php');
     require_once('../DAO/cadastrar.php');
@@ -11,6 +11,24 @@
     $cadastrar = new Cadastrar();
 
     $mensagem = "";
+    $cliente_codigo = 1; //ajuste conforme o cliente logado ou existente no banco
+
+    $conn = $conexao->conectar();
+
+    if ($_SERVER['REQUEST_METHOD'] === 'POST' && $conn) {
+        $categoria_codigo = (int)($_POST['categoria'] ?? 0);
+        $relatorio = trim($_POST['relatorio'] ?? '');
+
+        if ($categoria_codigo > 0 && $relatorio !== ""){
+            $mensagem = strip_tags($cadastrar->cadastrarChamado($conexao, $relatorio, $categoria_codigo, $cliente_codigo));
+        } else{
+            $mensagem = "Preencha a categoria e o relatório.";
+        }
+    }
+
+    $resultado = $conn
+        ? mysqli_query($conn, "SELECT codigo, nome FROM categoria ORDER BY nome ASC")
+        : false;
 ?>
 
 <!DOCTYPE html>
@@ -50,23 +68,27 @@
 
         <hr>
 
-        <form action="" method="POST">
+        <?php if ($mensagem !== ""): ?>
+            <p class="aviso"><?= htmlspecialchars($mensagem) ?></p>
+        <?php endif; ?>
+
+        <form action="" method="POST" enctype="multipart/form-data">
 
             <label for="categoria">Categoria</label>
 
             <select name="categoria" id="categoria" required>
-
                 <option value="">Selecione uma categoria...</option>
 
-                <?php while ($categoria = mysqli_fetch_assoc($resultado)) { ?>
-                    <option value="<?= $categoria['codigo'] ?>">
-                        <?= htmlspecialchars($categoria['nome']) ?>
-                    </option>
-                <?php } ?>
-
+                <?php if ($resultado && mysqli_num_rows($resultado) > 0): ?>
+                    <?php while ($categoria = mysqli_fetch_assoc($resultado)): ?>
+                        <option value="<?= htmlspecialchars((string)$categoria['codigo']) ?>">
+                            <?= htmlspecialchars($categoria['nome']) ?>
+                        </option>
+                    <?php endwhile; ?>
+                <?php endif; ?>
             </select>
 
-            <<label for="relatorio">Relatório</label>
+            <label for="relatorio">Relatório</label>
 
             <textarea
                 name="relatorio"

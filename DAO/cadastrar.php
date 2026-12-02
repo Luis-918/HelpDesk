@@ -3,7 +3,7 @@
 
     use HelpDesk\Projeto\DAO\Conexao;
 
-    class Cadastrar {
+    class Cadastrar{
 
         public function cadastrarCliente(Conexao $conexao,
                                           string $nome,
@@ -15,7 +15,7 @@
                                           string $data_cadastro)
         {
 
-            try {
+            try{
                 $conn = $conexao->conectar();
 
                 $sql = "insert into cliente
@@ -31,7 +31,7 @@
 
                 return "<br><br>Não Cadastrado";
 
-            } catch (\Exception $erro) {
+            } catch (\Exception $erro){
                 echo "<br><br>Algo deu errado!<br><br>" . $erro->getMessage();
             }
 
@@ -45,7 +45,7 @@
                                          string $prioridade = "Média")
         {
 
-            try {
+            try{
 
                 $conn = $conexao->conectar();
 

@@ -5,7 +5,7 @@
     class Consultar{
         function consultarCliente(Conexao $conexao, int $codigo){
             try{
-                $conn   = $conexao->conectarCliente();
+                $conn   = $conexao->conectar();
                 $sql    = "select * from cliente where codigo = '$codigo'";
                 $result = mysqli_query($conn, $sql);
                 //Buscar o dado no banco
@@ -25,6 +25,47 @@
                 return "<br><br>Algo deu errado!<br><br>$erro";
             }
         }//fim do consultar
-    }//fim do consultar
+
+
+        public function listarChamados(Conexao $conexao, int $limite = 3, int $offset = 0)
+        {
+            try{
+                $conn = $conexao->conectar();
+                if (!$conn){
+                    return [];
+                }
+
+                $limite = max(1, $limite);
+                $offset = max(0, $offset);
+
+                $sql = "SELECT
+                            c.codigo,
+                            c.titulo,
+                            c.descricao,
+                            c.condicao,
+                            c.data_abertura,
+                            t.nome AS tecnico_nome
+                        FROM chamado c
+                        LEFT JOIN tecnico t ON c.tecnico_codigo = t.codigo
+                        ORDER BY c.codigo DESC
+                        LIMIT $limite OFFSET $offset";
+
+                $result = mysqli_query($conn, $sql);
+                $chamados = [];
+
+                if ($result){
+                    while ($dados = mysqli_fetch_assoc($result)){
+                        $chamados[] = $dados;
+                    }
+                }
+
+                return $chamados;
+            }catch(\Exception $erro){
+                return [];
+            }
+        }//fim do listar chamados
+
+
+    }//fim da classe consultar
 
 ?>

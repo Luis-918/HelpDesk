@@ -20,5 +20,43 @@
                 return "<br><br>Algo deu errado <br>$erro";
             }//fim do catch
         }//fim do método de atualização
+
+        public function atualizarRelatorioChamado(
+            Conexao $conexao,
+            int $codigo,
+            string $solucao,
+            string $observacoes = ""
+        ){
+            try{
+                $conn = $conexao->conectar();
+                if (!$conn){
+                    return "Falha na conexão com o banco.";
+                }
+
+                $textoRelatorio = $solucao;
+                if ($observacoes !== ""){
+                    $textoRelatorio .= " | Obs: " . $observacoes;
+                }
+
+                $descricaoEscapada = mysqli_real_escape_string($conn, $textoRelatorio);
+
+                $sql = "UPDATE chamado
+                        SET descricao = '$descricaoEscapada',
+                            condicao = 'Resolvido',
+                            data_fechamento = NOW()
+                        WHERE codigo = $codigo";
+
+                $result = mysqli_query($conn, $sql);
+
+                if ($result){
+                    return "Chamado atualizado com sucesso!";
+                }
+
+                return "Não foi possível atualizar o chamado.";
+            } catch (\Exception $erro) {
+                return "Algo deu errado: " . $erro->getMessage();
+            }
+        }
+
     }//fim da classe
 ?>
