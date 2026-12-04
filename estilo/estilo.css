@@ -31,12 +31,12 @@ button {
 }
 
 button:hover {
-    background-color: #1445ce;
+    background-color: #0051ff;
 }
 
 /* Link dentro do botão */
 button a {
-    color: #ffffff;
+    color: #000000;
     text-decoration: none;
     font-size: 16px;
     font-weight: bold;

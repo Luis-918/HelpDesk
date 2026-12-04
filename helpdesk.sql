@@ -2,10 +2,16 @@ create database helpdesk;
  
 use helpdesk;
 
-select * from categoria;
+-- Login ADM
+create table usuarios(
+	codigo int not null primary key auto_increment,
+    nome varchar(100) not null,
+    email varchar(150) not null,
+    senha varchar(255) not null
+)engine = InnoDB;
 
-insert into categoria (nome, sla_horas)
-values ('Hardware', 24), ('Software', 24), ('Internet', 12), ('Rede', 12), ('Outros', 48);
+insert into usuarios (codigo, nome, email, senha)
+values('', 'adm','adm@exemplo.com','123');
 
 -- Clientes ou solicitantes que abrem os chamados
 create table cliente(
@@ -14,7 +20,7 @@ create table cliente(
     CPF_CNPJ bigint not null,
     telefone varchar(17) not null,
     email varchar(300) not null,
-    senha varchar(15) not null,
+    senha varchar(255) not null,
     empresa varchar(150) not null,
     data_cadastro date not null
 )engine = InnoDB;
@@ -33,7 +39,7 @@ create table tecnico(
     CPF bigint not null,
     telefone varchar(17) not null,
     email varchar(300) not null,
-    senha varchar(15) not null,
+    senha varchar(255) not null,
     especialidade varchar(100) not null,
     departamento_codigo int not null
 )engine = InnoDB;
@@ -54,11 +60,13 @@ create table chamado(
     condicao varchar(45) not null,
     data_abertura datetime not null,
     data_fechamento datetime null,
+    relatorio text null,
+	observacoes text null,
     cliente_codigo int not null,
-    tecnico_codigo int null,
+    tecnico_codigo int not null,
     categoria_codigo int not null
 )engine = InnoDB;
-
+ 
 -- Histórico de mensagens e respostas dentro de cada chamado
 create table interacao(
     codigo int not null primary key auto_increment,
@@ -66,10 +74,10 @@ create table interacao(
     data_envio datetime not null,
     autor_tipo varchar(45) not null,
     chamado_codigo int not null,
-    cliente_codigo int not null,
-    tecnico_codigo int not null
+    cliente_codigo int null,
+    tecnico_codigo int null
 )engine = InnoDB;
- 
+
 -- Relacionamento Entre Tabelas --
 alter table tecnico add constraint tecnicoDepartamento
 foreign key(departamento_codigo) references departamento(codigo);
@@ -136,7 +144,7 @@ update cliente set email = 'maria.santos@gmail.com' where codigo = 2;
 update cliente set empresa = 'empresa nova' where codigo = 3;
 
 -- 4º Apagar dados de uma tabela - Delete
--- CREATE (1 DELETE)
+-- DELETE (1 DELETE)
 delete from cliente where codigo=5;
 
 
@@ -176,7 +184,7 @@ update departamento set nome = 'infraestrutura de redes' where codigo = 2;
 update departamento set descricao = 'gerenciamento financeiro da empresa' where codigo = 3;
 
 -- 4º Apagar dados de uma tabela - Delete
--- CREATE (1 DELETE)
+-- DELETE (1 DELETE)
 delete from departamento where codigo = 5;
 
 
@@ -219,7 +227,7 @@ update tecnico set especialidade = 'manutenção de computadores' where codigo =
 update tecnico set departamento_codigo = 2 where codigo = 3;
 
 -- 4º Apagar dados de uma tabela - Delete
--- CREATE (1 DELETE)
+-- DELETE (1 DELETE)
 delete from tecnico where codigo = 5;
 
 
@@ -259,7 +267,7 @@ update categoria set nome = 'sistemas' where codigo = 2;
 update categoria set sla_horas = 18 where codigo = 3;
 
 -- 4º Apagar dados de uma tabela - Delete
--- CREATE (1 DELETE)
+-- DELETE (1 DELETE)
 delete from categoria where codigo = 5;
 
 
@@ -270,23 +278,23 @@ select * from chamado;
 
 -- 1º Inserir - CREATE
 -- CREATE (5 INSERTS)
-insert into chamado (codigo, titulo, descricao, prioridade, condicao, data_abertura, data_fechamento, cliente_codigo, tecnico_codigo, categoria_codigo)
-values ('', 'computador não liga', 'computador não apresenta sinal de energia', 'alta', 'em atendimento', '2026-01-15 08:00:00', '2026-01-16 10:00:00', 1, 1, 1);
+insert into chamado (codigo, titulo, descricao, prioridade, condicao, data_abertura, data_fechamento, relatorio, observacoes, cliente_codigo, tecnico_codigo, categoria_codigo)
+values ('', 'computador não liga', 'computador não apresenta sinal de energia', 'alta', 'em atendimento', '2026-01-15 08:00:00', '2026-01-16 10:00:00', '', '', 1, 1, 1);
 
-insert into chamado (codigo, titulo, descricao, prioridade, condicao, data_abertura, data_fechamento, cliente_codigo, tecnico_codigo, categoria_codigo)
-values('', 'computador não liga', 'computador não apresenta sinal de energia', 'alta', 'em atendimento', '2026-01-15 08:00:00', '2026-01-16 10:00:00', 1, 1, 1);
+insert into chamado (codigo, titulo, descricao, prioridade, condicao, data_abertura, data_fechamento, relatorio, observacoes, cliente_codigo, tecnico_codigo, categoria_codigo)
+values('', 'computador não liga', 'computador não apresenta sinal de energia', 'alta', 'em atendimento', '2026-01-15 08:00:00', '2026-01-16 10:00:00', '', '', 1, 1, 1);
 
-insert into chamado (codigo, titulo, descricao, prioridade, condicao, data_abertura, data_fechamento, cliente_codigo, tecnico_codigo, categoria_codigo)
-values ('', 'erro no sistema', 'sistema apresenta erro ao iniciar', 'media', 'aguardando atendimento', '2026-01-15 09:00:00', '2026-01-17 10:00:00', 2, 2, 2);
+insert into chamado (codigo, titulo, descricao, prioridade, condicao, data_abertura, data_fechamento, relatorio, observacoes, cliente_codigo, tecnico_codigo, categoria_codigo)
+values ('', 'erro no sistema', 'sistema apresenta erro ao iniciar', 'media', 'aguardando atendimento', '2026-01-15 09:00:00', '2026-01-17 10:00:00', '', '', 2, 2, 2);
 
-insert into chamado (codigo, titulo, descricao, prioridade, condicao, data_abertura, data_fechamento, cliente_codigo, tecnico_codigo, categoria_codigo)
-values ('', 'internet lenta', 'conexão apresenta lentidão', 'alta', 'em atendimento', '2026-01-16 10:00:00', '2026-01-17 12:00:00', 3, 3, 3);
+insert into chamado (codigo, titulo, descricao, prioridade, condicao, data_abertura, data_fechamento, relatorio, observacoes, cliente_codigo, tecnico_codigo, categoria_codigo)
+values ('', 'internet lenta', 'conexão apresenta lentidão', 'alta', 'em atendimento', '2026-01-16 10:00:00', '2026-01-17 12:00:00', '', '', 3, 3, 3);
 
-insert into chamado (codigo, titulo, descricao, prioridade, condicao, data_abertura, data_fechamento, cliente_codigo, tecnico_codigo, categoria_codigo)
-values ('', 'problema na rede', 'computador não conecta na rede interna', 'media', 'resolvido', '2026-01-17 11:00:00', '2026-01-18 14:00:00', 4, 4, 4);
+insert into chamado (codigo, titulo, descricao, prioridade, condicao, data_abertura, data_fechamento, relatorio, observacoes, cliente_codigo, tecnico_codigo, categoria_codigo)
+values ('', 'problema na rede', 'computador não conecta na rede interna', 'media', 'resolvido', '2026-01-17 11:00:00', '2026-01-18 14:00:00', '', '', 4, 4, 4);
 
-insert into chamado (codigo, titulo, descricao, prioridade, condicao, data_abertura, data_fechamento, cliente_codigo, tecnico_codigo, categoria_codigo)
-values ('', 'impressora com defeito', 'impressora não imprime documentos', 'baixa', 'aguardando atendimento', '2026-01-18 13:00:00', '2026-01-19 15:00:00', 1, 1, 1);
+insert into chamado (codigo, titulo, descricao, prioridade, condicao, data_abertura, data_fechamento, relatorio, observacoes, cliente_codigo, tecnico_codigo, categoria_codigo)
+values ('', 'impressora com defeito', 'impressora não imprime documentos', 'baixa', 'aguardando atendimento', '2026-01-18 13:00:00', '2026-01-19 15:00:00', '', '', 1, 1, 1);
 
 -- 2º SELECT - READ
 -- SELECT (4 SELECTS)
@@ -309,7 +317,7 @@ update chamado set condicao = 'resolvido' where codigo = 2;
 update chamado set descricao = 'impressora não imprime documentos coloridos' where codigo = 3;
 
 -- 4º Apagar dados de uma tabela - Delete
--- CREATE (1 DELETE)
+-- DELETE (1 DELETE)
 delete from chamado where codigo = 5;
 
 
@@ -357,5 +365,5 @@ update interacao set autor_tipo = 'tecnico' where codigo = 3;
 update interacao set mensagem = 'atendimento finalizado' where codigo = 4;
 
 -- 4º Apagar dados de uma tabela - Delete
--- CREATE (1 DELETE)
+-- DELETE (1 DELETE)
 delete from interacao where codigo = 5;

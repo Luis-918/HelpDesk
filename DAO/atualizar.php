@@ -21,42 +21,59 @@
             }//fim do catch
         }//fim do método de atualização
 
+        
+        
         public function atualizarRelatorioChamado(
             Conexao $conexao,
             int $codigo,
             string $solucao,
             string $observacoes = ""
-        ){
+        ) {
             try{
                 $conn = $conexao->conectar();
+
                 if (!$conn){
                     return "Falha na conexão com o banco.";
-                }
-
-                $textoRelatorio = $solucao;
-                if ($observacoes !== ""){
-                    $textoRelatorio .= " | Obs: " . $observacoes;
-                }
-
-                $descricaoEscapada = mysqli_real_escape_string($conn, $textoRelatorio);
+                }//fim do if
 
                 $sql = "UPDATE chamado
-                        SET descricao = '$descricaoEscapada',
+                        SET relatorio = ?,
+                            observacoes = ?,
                             condicao = 'Resolvido',
                             data_fechamento = NOW()
-                        WHERE codigo = $codigo";
+                        WHERE codigo = ?
+                        AND condicao IN ('aguardando atendimento', 'em atendimento')";
 
-                $result = mysqli_query($conn, $sql);
+                $stmt = mysqli_prepare($conn, $sql);
 
-                if ($result){
-                    return "Chamado atualizado com sucesso!";
-                }
+                if (!$stmt){
+                    return "Erro ao preparar consulta: " . mysqli_error($conn);
+                }//fim do if
 
-                return "Não foi possível atualizar o chamado.";
-            } catch (\Exception $erro) {
+                mysqli_stmt_bind_param(
+                    $stmt,
+                    "ssi",
+                    $solucao,
+                    $observacoes,
+                    $codigo
+                );
+
+                if (mysqli_stmt_execute($stmt)){
+
+                    if(mysqli_stmt_affected_rows($stmt) > 0){
+                        return "Chamado atualizado com sucesso!";
+                    }//fim do if
+
+                    return "Chamado não encontrado ou já resolvido.";
+                }//fim do if
+
+                return "Erro ao atualizar: " . mysqli_stmt_error($stmt);
+
+            } catch(\Throwable $erro){
                 return "Algo deu errado: " . $erro->getMessage();
             }
-        }
+        }//fim do atualizarRelatorioChamado
+
 
     }//fim da classe
 ?>

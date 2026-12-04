@@ -1,28 +1,40 @@
 <?php
-//teste3.php
-require_once('../DAO/conexao.php');
-require_once('../DAO/atualizar.php');
+namespace HelpDesk\Projeto\TelasClientes;
 
-use HelpDesk\Projeto\DAO\Conexao;
-use HelpDesk\Projeto\DAO\Atualizar;
+    session_start();
 
-$conexao = new Conexao();
-$atualizar = new Atualizar();
+    require_once('../DAO/conexao.php');
+    require_once('../DAO/atualizar.php');
 
-$mensagem = "";
-$conn = $conexao->conectar();
+    use HelpDesk\Projeto\DAO\Conexao;
+    use HelpDesk\Projeto\DAO\Atualizar;
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && $conn) {
+    $conexao = new Conexao();
+    $atualizar = new Atualizar();
+
+    $mensagem = "";
+    $conn = $conexao->conectar();
+    $tecnicoCodigo = (int)($_SESSION['tecnico_codigo'] ?? 0);
+
+    if ($_SERVER['REQUEST_METHOD'] === 'POST' && $conn) {
+
     $idChamado = (int)($_POST['id-chamado'] ?? 0);
     $solucao = trim($_POST['solucao'] ?? '');
     $observacoes = trim($_POST['observacoes'] ?? '');
 
     if ($idChamado > 0 && $solucao !== ""){
-        $mensagem = $atualizar->atualizarRelatorioChamado($conexao, $idChamado, $solucao, $observacoes);
+
+        $mensagem = $atualizar->atualizarRelatorioChamado(
+            $conexao,
+            $idChamado,
+            $solucao,
+            $observacoes
+        );
+
     }else{
         $mensagem = "Selecione um chamado e preencha a solução.";
+    }//fim do else
     }//fim do if
-}//fim do if
 
 $listaChamados = [];
 $chamadosPendentes = [];
@@ -66,7 +78,7 @@ if ($conn) {
             <a href="sobre.php">ⓘ SOBRE</a>
         </nav>
 
-        <div class="usuario">👤 Olá, Administrador ⌄</div>
+        <div class="usuario">👤 Olá, Administrador ⌄</div><!--Arrumar AQUI, colocar PHP e SQL-->
     </header>
 
 

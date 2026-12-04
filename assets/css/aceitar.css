@@ -188,6 +188,35 @@ nav a.ativo{
 }
 
 
+
+/* RELATÓRIO E OBSERVAÇÕES */
+
+.campo textarea{
+    width: 100%;
+    height: 110px;
+    border: 1px solid #aaa;
+    border-radius: 11px;
+    padding: 10px 15px;
+    font-size: 14px;
+    resize: vertical;
+    box-shadow: 1px 3px 4px #bbb;
+    outline: none;
+    background: white;
+    color: #111;
+    font-family: Arial, sans-serif;
+}
+
+.campo textarea:focus{
+    border-color: #2869bd;
+    box-shadow: 0 0 4px #2869bd;
+}
+
+.campo textarea::placeholder{
+    color: #999;
+}
+
+
+
 /*BOTÕES*/
 
 .botoes{
@@ -199,8 +228,17 @@ nav a.ativo{
     margin: 12px auto 0;
 }
 
+.botoes{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    width: 100%;
+}
+
 .botoes button{
-    min-width: 175px;
+    min-width: 0;
     height: 40px;
     padding: 0 13px;
     color: white;
@@ -210,6 +248,15 @@ nav a.ativo{
     font-weight: bold;
     cursor: pointer;
     box-shadow: 1px 3px 4px #aaa;
+    flex: 1 1 150px;
+}
+
+.btn-excluir{
+    background: #555;
+}
+
+.btn-excluir:hover{
+    background: #333;
 }
 
 
@@ -275,12 +322,12 @@ nav a.ativo{
 }
 
 .informacoes strong{
-    font-size: 8px;
+    font-size: 14px;
     font-weight: normal;
 }
 
 .informacoes small{
-    font-size: 7px;
+    font-size: 11px;
     color: #888;
 }
 
@@ -298,7 +345,7 @@ nav a.ativo{
     border: 1px solid #888;
     border-radius: 20px;
     padding: 4px 10px;
-    font-size: 7px;
+    font-size: 10px;
     text-align: center;
     box-shadow: 1px 2px 3px #bbb;
 }

@@ -47,12 +47,12 @@
     </div>
 
     <nav>
-        <a href="teste1.php" class="ativo">⌂ INÍCIO</a>
-        <a href="teste2.php">▣ MEUS CHAMADOS</a>
+        <a href="AbrirChamado.php">⌂ INÍCIO</a>
+        <a href="Chamados.php" class="ativo">▣ CHAMADOS</a>
         <a href="sobre.php">ⓘ SOBRE</a>
     </nav>
 
-    <div class="usuario">👤 Olá, Funcionário ⌄</div>
+    <div class="usuario">👤 Olá, Funcionário ⌄</div><!--Arrumar AQUI, colocar PHP e SQL-->
 </header>
 
 <main class="conteudo">
