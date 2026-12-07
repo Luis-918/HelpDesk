@@ -117,7 +117,9 @@
             <a href="sobre.php">ⓘ SOBRE</a>
         </nav>
 
-        <div class="usuario">👤 Olá, Administrador ⌄</div><!--Arrumar AQUI, colocar PHP e SQL-->
+        <div class="usuario">
+            👤 Olá, <?= htmlspecialchars($nome_funcionario) ?>
+        </div>
     </header>
 
 
@@ -167,7 +169,7 @@
                                 <?= htmlspecialchars($chamado['titulo']) ?>
                             </option>
                         <?php
-                        }
+                        }//fim do while
                         ?>
                     </select>
                 </div>
@@ -181,20 +183,16 @@
                     <input
                         type="text"
                         id="categoria"
-                        value="Acesso ao sistema"
-                        readonly>
+                        value="Acesso ao sistema">
                 </div>
 
 
                 <!--DESCRIÇÃO-->
                 <div class="campo campo-descricao">
 
-                    <div class="icone-descricao">▰</div>
-
-                    <textarea
+                    <textarea 
                         placeholder="Não consigo acessar o sistema"
-                        readonly
-                    >Não consigo acessar o sistema</textarea>
+                    ></textarea>
                 </div>
 
                 <div class="campo">

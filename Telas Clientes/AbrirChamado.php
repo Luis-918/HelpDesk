@@ -11,20 +11,20 @@
     $cadastrar = new Cadastrar();
 
     $mensagem = "";
-    $cliente_codigo = 1; //ajuste conforme o cliente logado ou existente no banco
+    $cliente_codigo = $_SESSION['funcionario_codigo']; //ajuste conforme o cliente logado ou existente no banco
 
     $conn = $conexao->conectar();
 
-    if ($_SERVER['REQUEST_METHOD'] === 'POST' && $conn) {
+    if ($_SERVER['REQUEST_METHOD'] === 'POST' && $conn){
         $categoria_codigo = (int)($_POST['categoria'] ?? 0);
         $relatorio = trim($_POST['relatorio'] ?? '');
 
         if ($categoria_codigo > 0 && $relatorio !== ""){
             $mensagem = strip_tags($cadastrar->cadastrarChamado($conexao, $relatorio, $categoria_codigo, $cliente_codigo));
-        } else{
+        }else{
             $mensagem = "Preencha a categoria e o relatório.";
-        }
-    }
+        }//fim do if
+    }//fim do if
 
     $resultado = $conn
         ? mysqli_query($conn, "SELECT codigo, nome FROM categoria ORDER BY nome ASC")
@@ -52,7 +52,9 @@
         <a href="sobre.php">ⓘ SOBRE</a>
     </nav>
 
-    <div class="usuario">👤 Olá, Funcionário ⌄</div><!--Arrumar AQUI, colocar PHP e SQL-->
+    <div class="usuario">
+        👤 Olá, <?= htmlspecialchars($nome_funcionario) ?>
+    </div>
 </header>
 
 <main class="conteudo">

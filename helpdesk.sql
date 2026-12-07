@@ -278,23 +278,23 @@ select * from chamado;
 
 -- 1º Inserir - CREATE
 -- CREATE (5 INSERTS)
-insert into chamado (codigo, titulo, descricao, prioridade, condicao, data_abertura, data_fechamento, relatorio, observacoes, cliente_codigo, tecnico_codigo, categoria_codigo)
-values ('', 'computador não liga', 'computador não apresenta sinal de energia', 'alta', 'em atendimento', '2026-01-15 08:00:00', '2026-01-16 10:00:00', '', '', 1, 1, 1);
+insert into chamado (titulo, descricao, prioridade, condicao, data_abertura, data_fechamento, relatorio, observacoes, cliente_codigo, tecnico_codigo, categoria_codigo)
+values ('computador não liga', 'computador não apresenta sinal de energia', 'alta', 'em atendimento', '2026-01-15 08:00:00', '2026-01-16 10:00:00', '', '', 1, 6, 1);
 
-insert into chamado (codigo, titulo, descricao, prioridade, condicao, data_abertura, data_fechamento, relatorio, observacoes, cliente_codigo, tecnico_codigo, categoria_codigo)
-values('', 'computador não liga', 'computador não apresenta sinal de energia', 'alta', 'em atendimento', '2026-01-15 08:00:00', '2026-01-16 10:00:00', '', '', 1, 1, 1);
+insert into chamado (titulo, descricao, prioridade, condicao, data_abertura, data_fechamento, relatorio, observacoes, cliente_codigo, tecnico_codigo, categoria_codigo)
+values('computador não liga', 'computador não apresenta sinal de energia', 'alta', 'em atendimento', '2026-01-15 08:00:00', '2026-01-16 10:00:00', '', '', 1, 7, 1);
 
-insert into chamado (codigo, titulo, descricao, prioridade, condicao, data_abertura, data_fechamento, relatorio, observacoes, cliente_codigo, tecnico_codigo, categoria_codigo)
-values ('', 'erro no sistema', 'sistema apresenta erro ao iniciar', 'media', 'aguardando atendimento', '2026-01-15 09:00:00', '2026-01-17 10:00:00', '', '', 2, 2, 2);
+insert into chamado (titulo, descricao, prioridade, condicao, data_abertura, data_fechamento, relatorio, observacoes, cliente_codigo, tecnico_codigo, categoria_codigo)
+values ('erro no sistema', 'sistema apresenta erro ao iniciar', 'media', 'aguardando atendimento', '2026-01-15 09:00:00', '2026-01-17 10:00:00', '', '', 2, 8, 2);
 
-insert into chamado (codigo, titulo, descricao, prioridade, condicao, data_abertura, data_fechamento, relatorio, observacoes, cliente_codigo, tecnico_codigo, categoria_codigo)
-values ('', 'internet lenta', 'conexão apresenta lentidão', 'alta', 'em atendimento', '2026-01-16 10:00:00', '2026-01-17 12:00:00', '', '', 3, 3, 3);
+insert into chamado (titulo, descricao, prioridade, condicao, data_abertura, data_fechamento, relatorio, observacoes, cliente_codigo, tecnico_codigo, categoria_codigo)
+values ('internet lenta', 'conexão apresenta lentidão', 'alta', 'em atendimento', '2026-01-16 10:00:00', '2026-01-17 12:00:00', '', '', 3, 9, 3);
 
-insert into chamado (codigo, titulo, descricao, prioridade, condicao, data_abertura, data_fechamento, relatorio, observacoes, cliente_codigo, tecnico_codigo, categoria_codigo)
-values ('', 'problema na rede', 'computador não conecta na rede interna', 'media', 'resolvido', '2026-01-17 11:00:00', '2026-01-18 14:00:00', '', '', 4, 4, 4);
+insert into chamado (titulo, descricao, prioridade, condicao, data_abertura, data_fechamento, relatorio, observacoes, cliente_codigo, tecnico_codigo, categoria_codigo)
+values ('problema na rede', 'computador não conecta na rede interna', 'media', 'resolvido', '2026-01-17 11:00:00', '2026-01-18 14:00:00', '', '', 4, 6, 4);
 
-insert into chamado (codigo, titulo, descricao, prioridade, condicao, data_abertura, data_fechamento, relatorio, observacoes, cliente_codigo, tecnico_codigo, categoria_codigo)
-values ('', 'impressora com defeito', 'impressora não imprime documentos', 'baixa', 'aguardando atendimento', '2026-01-18 13:00:00', '2026-01-19 15:00:00', '', '', 1, 1, 1);
+insert into chamado (titulo, descricao, prioridade, condicao, data_abertura, data_fechamento, relatorio, observacoes, cliente_codigo, tecnico_codigo, categoria_codigo)
+values ('impressora com defeito', 'impressora não imprime documentos', 'baixa', 'aguardando atendimento', '2026-01-18 13:00:00', '2026-01-19 15:00:00', '', '', 1, 10, 1);
 
 -- 2º SELECT - READ
 -- SELECT (4 SELECTS)
@@ -326,22 +326,30 @@ delete from chamado where codigo = 5;
 -- ==========================================
 select * from interacao;
 
+DESCRIBE interacao;
+
+ALTER TABLE interacao
+MODIFY COLUMN tecnico_codigo INT NULL;
+
+ALTER TABLE interacao
+MODIFY COLUMN cliente_codigo INT NULL;
+
 -- 1º Inserir - CREATE
 -- CREATE (5 INSERTS)
-insert into interacao (codigo, mensagem, data_envio, autor_tipo, chamado_codigo, cliente_codigo, tecnico_codigo)
-values ('', 'meu computador não está ligando', '2026-01-15 08:30:00', 'cliente', 1, 1, 1);
+insert into interacao (mensagem, data_envio, autor_tipo, chamado_codigo, cliente_codigo, tecnico_codigo)
+values ('meu computador não está ligando', '2026-01-15 08:30:00', 'cliente', 6, 1, null);
 
-insert into interacao (codigo, mensagem, data_envio, autor_tipo, chamado_codigo, cliente_codigo, tecnico_codigo)
-values ('', 'estamos verificando o problema', '2026-01-15 09:00:00', 'tecnico', 2, 2, 2);
+insert into interacao (mensagem, data_envio, autor_tipo, chamado_codigo, cliente_codigo, tecnico_codigo)
+values ('estamos verificando o problema', '2026-01-15 09:00:00', 'tecnico', 7, null, 7);
 
-insert into interacao (codigo, mensagem, data_envio, autor_tipo, chamado_codigo, cliente_codigo, tecnico_codigo)
-values ('', 'a internet continua lenta', '2026-01-16 11:00:00', 'cliente', 3, 3, 3);
+insert into interacao (mensagem, data_envio, autor_tipo, chamado_codigo, cliente_codigo, tecnico_codigo)
+values ('a internet continua lenta', '2026-01-16 11:00:00', 'cliente', 8, 3, null);
 
-insert into interacao (codigo, mensagem, data_envio, autor_tipo, chamado_codigo, cliente_codigo, tecnico_codigo)
-values ('', 'problema resolvido com sucesso', '2026-01-17 15:00:00', 'tecnico', 4, 4, 4);
+insert into interacao (mensagem, data_envio, autor_tipo, chamado_codigo, cliente_codigo, tecnico_codigo)
+values ('problema resolvido com sucesso', '2026-01-17 15:00:00', 'tecnico', 9, null, 9);
 
-insert into interacao (codigo, mensagem, data_envio, autor_tipo, chamado_codigo, cliente_codigo, tecnico_codigo)
-values ('', 'obrigado pelo atendimento', '2026-01-18 16:00:00', 'cliente', 1, 1, 1);
+insert into interacao (mensagem, data_envio, autor_tipo, chamado_codigo, cliente_codigo, tecnico_codigo)
+values ('obrigado pelo atendimento', '2026-01-18 16:00:00', 'cliente', 6, 1, null);
 
 -- 2º SELECT - READ
 -- SELECT (4 SELECTS)

@@ -1,0 +1,95 @@
+/* Configuração geral */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Tela de login */
+.tela-login {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #101d35, #203f65, #3478a5);
+    padding: 20px;
+}
+
+/* Caixa de login */
+.caixa-login {
+    width: 100%;
+    max-width: 400px;
+    padding: 40px 35px;
+    background-color: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.25);
+}
+
+/* Título */
+.caixa-login h1 {
+    text-align: center;
+    color: #203f65;
+    font-size: 30px;
+    margin-bottom: 30px;
+}
+
+/* Formulário */
+.caixa-login form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+/* Campos de entrada */
+.caixa-login input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid #d5dce5;
+    border-radius: 8px;
+    outline: none;
+    font-size: 15px;
+    color: #333;
+    background-color: #f7f9fc;
+    transition: 0.3s;
+}
+
+/* Efeito nos campos */
+.caixa-login input:focus {
+    border-color: #3478a5;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(52, 120, 165, 0.15);
+}
+
+/* Botão */
+.caixa-login button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 8px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #203f65, #3478a5);
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* Efeito do botão */
+.caixa-login button:hover {
+    background: linear-gradient(135deg, #162e4b, #28658f);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(32, 63, 101, 0.3);
+}
+
+/* Responsividade */
+@media (max-width: 480px) {
+    .caixa-login {
+        padding: 30px 22px;
+    }
+
+    .caixa-login h1 {
+        font-size: 26px;
+    }
+}

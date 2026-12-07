@@ -16,24 +16,24 @@ namespace HelpDesk\Projeto\TelasClientes;
     $conn = $conexao->conectar();
     $tecnicoCodigo = (int)($_SESSION['tecnico_codigo'] ?? 0);
 
-    if ($_SERVER['REQUEST_METHOD'] === 'POST' && $conn) {
+    if ($_SERVER['REQUEST_METHOD'] === 'POST' && $conn){
 
     $idChamado = (int)($_POST['id-chamado'] ?? 0);
     $solucao = trim($_POST['solucao'] ?? '');
     $observacoes = trim($_POST['observacoes'] ?? '');
 
-    if ($idChamado > 0 && $solucao !== ""){
+        if ($idChamado > 0 && $solucao !== ""){
 
-        $mensagem = $atualizar->atualizarRelatorioChamado(
-            $conexao,
-            $idChamado,
-            $solucao,
-            $observacoes
-        );
+            $mensagem = $atualizar->atualizarRelatorioChamado(
+                $conexao,
+                $idChamado,
+                $solucao,
+                $observacoes
+            );
 
-    }else{
-        $mensagem = "Selecione um chamado e preencha a solução.";
-    }//fim do else
+        }else{
+            $mensagem = "Selecione um chamado e preencha a solução.";
+        }//fim do else
     }//fim do if
 
 $listaChamados = [];
@@ -44,14 +44,14 @@ if ($conn) {
     if ($resTodos){
         while ($linha = mysqli_fetch_assoc($resTodos)){
             $listaChamados[] = $linha;
-        }
+        }//fim do if
     }//fim do if
 
     $resPendentes = mysqli_query($conn, "SELECT codigo, titulo, descricao, condicao, data_abertura FROM chamado WHERE condicao <> 'Resolvido' ORDER BY codigo DESC");
     if ($resPendentes){
         while ($linha = mysqli_fetch_assoc($resPendentes)){
             $chamadosPendentes[] = $linha;
-        }
+        }//fim do while
     }//fim do if
 }//fim do if
 ?>
@@ -78,7 +78,9 @@ if ($conn) {
             <a href="sobre.php">ⓘ SOBRE</a>
         </nav>
 
-        <div class="usuario">👤 Olá, Administrador ⌄</div><!--Arrumar AQUI, colocar PHP e SQL-->
+        <div class="usuario">
+            👤 Olá, <?= htmlspecialchars($nome_funcionario) ?>
+        </div>
     </header>
 
 

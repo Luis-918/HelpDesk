@@ -1,44 +1,95 @@
-/* Página Index */
+/*Página Inicial*/
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
 body{
     background-image: url("../imagem fundo.jpg");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
+    background-attachment: fixed;
+
     min-height: 100vh;
+    padding: 60px 20px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
     text-align: center;
-    padding: 40px 20px;
-}
-
-/* Título principal ("Bem-Vindo!") */
-h1 {
-    color: #273e7e;
     font-family: "Segoe UI", Arial, sans-serif;
-    font-size: 45px;
-    font-weight: 700;
-    margin-bottom: 24px;
 }
 
-/* Botões do menu principal */
-button {
-    background-color: #fdfdfd;
-    border: none;
-    border-radius: 8px;
-    padding: 12px 24px;
-    width: 240px;
+/*Título Principal*/
+
+h1{
+    color: #273e7e;
+    font-size: 48px;
+    font-weight: 800;
+    margin-bottom: 35px;
+
+    text-shadow: 2px 3px 8px rgba(0, 0, 0, 0.15);
+    letter-spacing: 1px;
+}
+
+/*Botões do Menu*/
+
+button{
+    background: rgba(255, 255, 255, 0.92);
+    border: 2px solid rgba(255, 255, 255, 0.7);
+    border-radius: 14px;
+
+    padding: 15px 25px;
+    width: 260px;
+    margin: 10px;
+
     cursor: pointer;
-    transition: background-color 0.2s ease;
+
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+
+    transition: all 0.3s ease;
 }
 
-button:hover {
-    background-color: #0051ff;
+/*Efeito ao passar o mouse*/
+
+button:hover{
+    background: #273e7e;
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
 }
 
-/* Link dentro do botão */
-button a {
-    color: #000000;
+/*Links dentro dos Botões*/
+
+button a{
+    color: #273e7e;
     text-decoration: none;
-    font-size: 16px;
-    font-weight: bold;
+
+    font-size: 17px;
+    font-weight: 700;
+
     display: block;
+
+    transition: color 0.3s ease;
+}
+
+button:hover a{
+    color: #ffffff;
+}
+
+/*Responsividade*/
+
+@media (max-width: 600px){
+    h1{
+        font-size: 36px;
+    }
+
+    button{
+        width: 90%;
+        max-width: 280px;
+    }
 }

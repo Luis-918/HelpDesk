@@ -42,7 +42,9 @@ namespace HelpDesk\Projeto\TelasClientes;
             <a href="sobre.php">ⓘ SOBRE</a>
         </nav>
 
-        <div class="usuario">👤 Olá, Funcionário ⌄</div><!--Arrumar AQUI, colocar PHP e SQL-->
+        <div class="usuario">
+            👤 Olá, <?= htmlspecialchars($nome_funcionario) ?>
+        </div>
     </header>
 
 
@@ -65,16 +67,16 @@ namespace HelpDesk\Projeto\TelasClientes;
                     <?php
                         $condicaoLower = mb_strtolower($chamado['condicao'] ?? '', 'UTF-8');
 
-                        if (str_contains($condicaoLower, 'resolvido')) {
+                        if (str_contains($condicaoLower, 'resolvido')){
                             $classeCard = 'resolvido';
                             $classeStatus = 'concluido';
-                        } elseif (str_contains($condicaoLower, 'andamento')) {
+                        }elseif (str_contains($condicaoLower, 'andamento')){
                             $classeCard = 'andamento';
                             $classeStatus = 'em-andamento';
-                        } else {
+                        }else{
                             $classeCard = 'aguardando';
                             $classeStatus = 'aguardando-status';
-                        }
+                        }//fim do if
 
                         $dataFormatada = !empty($chamado['data_abertura'])
                             ? date('d/m/Y \à\s H:i', strtotime($chamado['data_abertura']))

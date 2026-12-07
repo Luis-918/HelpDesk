@@ -5,7 +5,7 @@
         //Atributo é private = Encapsulamento
         private int $codigo;
         private string $nome;
-        private int $CPF;
+        private string $CPF;
         private string $telefone;
         private string $email;
         private string $senha;
@@ -15,7 +15,7 @@
         public function __construct(){
             $this->codigo        = 0;
             $this->nome          = "";
-            $this->CPF           = 0;
+            $this->CPF           = "";
             $this->telefone      = "";
             $this->email         = "";
             $this->senha         = "";
