@@ -5,37 +5,56 @@
 
     class Cadastrar{
 
-        public function cadastrarCliente(Conexao $conexao,
-                                          string $nome,
-                                          int $CPF,
-                                          string $telefone,
-                                          string $email,
-                                          string $senha,
-                                          string $empresa,
-                                          string $data_cadastro)
-        {
+        public function cadastrarCliente(
+            Conexao $conexao,
+            string $nome,
+            int $CPF,
+            string $telefone,
+            string $email,
+            string $senha,
+            string $empresa,
+            string $data_cadastro
+        ){
 
             try{
+
                 $conn = $conexao->conectar();
 
-                $sql = "insert into cliente
-                        (nome, CPF_CNPJ, telefone, email, senha, empresa, data_cadastro)
-                        values
-                        ('$nome', '$CPF', '$telefone', '$email', '$senha', '$empresa', '$data_cadastro')";
+                $senhaHash = password_hash($senha, PASSWORD_DEFAULT);
 
-                $result = mysqli_query($conn, $sql);
+                $sql = "INSERT INTO cliente
+                        (nome, CPF_CNPJ, telefone, email, senha, empresa, data_cadastro)
+                        VALUES (?, ?, ?, ?, ?, ?, ?)";
+
+                $stmt = mysqli_prepare($conn, $sql);
+
+                mysqli_stmt_bind_param(
+                    $stmt,
+                    "sisssss",
+                    $nome,
+                    $CPF,
+                    $telefone,
+                    $email,
+                    $senhaHash,
+                    $empresa,
+                    $data_cadastro
+                );
+
+                $result = mysqli_stmt_execute($stmt);
 
                 if ($result){
-                    return "<br><br>Cadastrado com sucesso!";
-                }
+                    return "<br><br>Cliente cadastrado com sucesso!";
+                }//fim do if
 
-                return "<br><br>Não Cadastrado";
+                return "<br><br>Não foi possível cadastrar o cliente.";
 
-            } catch (\Exception $erro){
-                echo "<br><br>Algo deu errado!<br><br>" . $erro->getMessage();
+            }catch(\Exception $erro){
+
+                return "<br><br>Algo deu errado: <br><br>" . $erro->getMessage();
+
             }
-
         }//fim do método cadastrarCliente
+
 
 
         public function cadastrarChamado(Conexao $conexao,
@@ -65,14 +84,12 @@
 
                 if ($result){
                     return "<br><br>Chamado cadastrado com sucesso!";
-                }
+                }//fim do if
 
                 return "<br><br>Não foi possível cadastrar o chamado.";
 
             }catch (\Exception $erro){
-
                 echo "<br><br>Algo deu errado!<br><br>" . $erro->getMessage();
-
             }
 
         }//fim do método cadastrarChamado

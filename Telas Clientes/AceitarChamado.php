@@ -1,15 +1,20 @@
 <?php
     namespace HelpDesk\Projeto\TelasClientes;
 
-    session_start();
-
-    require_once "../DAO/Conexao.php";
-    require_once "../DAO/Atualizar.php";
-    require_once "../DAO/Excluir.php";
-
     use HelpDesk\Projeto\DAO\Conexao;
     use HelpDesk\Projeto\DAO\Atualizar;
     use HelpDesk\Projeto\DAO\Excluir;
+
+    session_start();
+
+    if (!isset($_SESSION['tecnico_codigo'])){
+        header("Location: ../index.php");
+        exit;
+    }//fim do if
+
+    require_once __DIR__ . '/../DAO/Conexao.php';
+    require_once __DIR__ . '/../DAO/Atualizar.php';
+    require_once __DIR__ . '/../DAO/Excluir.php';
 
     $conexao = new Conexao();
     $atualizar = new Atualizar();
@@ -17,30 +22,33 @@
 
     $mensagem = "";
 
-    // Código do técnico autenticado
-    $tecnicoCodigo = $_SESSION['tecnico_codigo'] ?? 0;
+    $tecnicoCodigo = (int) $_SESSION['tecnico_codigo'];
+    $nome_funcionario = $_SESSION['nome_tecnico'] ?? 'Técnico';
 
-    
+    $conn = $conexao->conectar();
+
     if ($_SERVER["REQUEST_METHOD"] === "POST"){
 
         $codigo = filter_input(INPUT_POST, "id_chamado", FILTER_VALIDATE_INT);
         $acao = $_POST["acao"] ?? "";
 
-        if (!$codigo){
-            $mensagem = "Selecione um chamado válido.";
+        if (!$codigo || !$conn){
+            $mensagem = !$codigo
+                ? "Selecione um chamado válido."
+                : "Erro ao conectar com o banco de dados.";
 
-        }elseif($acao === "aceitar"){
-
+        }elseif ($acao === "aceitar"){
             $solucao = trim($_POST["solucao"] ?? "");
             $observacoes = trim($_POST["observacoes"] ?? "");
 
             if ($tecnicoCodigo <= 0){
                 $mensagem = "Técnico não autenticado.";
 
-            }elseif($solucao === ""){
+            }elseif ($solucao === ""){
                 $mensagem = "Informe a solução do chamado.";
 
             }else{
+
                 $mensagem = $atualizar->atualizarRelatorioChamado(
                     $conexao,
                     $codigo,
@@ -50,47 +58,61 @@
                 );
             }//fim do if
 
-        }elseif($acao === "recusar"){
+        }elseif ($acao === "recusar") {
 
-            if ($tecnicoCodigo <= 0){
-                $mensagem = "Técnico não autenticado.";
+            $sql = "UPDATE chamado
+                    SET condicao = 'Recusado'
+                    WHERE codigo = ?
+                    AND condicao = 'aguardando atendimento'";
 
-            }else{
-                $conn = $conexao->conectar();
+            $stmt = mysqli_prepare($conn, $sql);
 
-                $sql = "UPDATE chamado
-                        SET condicao = 'Recusado'
-                        WHERE codigo = ?
-                        AND condicao = 'aguardando atendimento'";
-
-                $stmt = mysqli_prepare($conn, $sql);
+            if ($stmt) {
 
                 mysqli_stmt_bind_param($stmt, "i", $codigo);
 
-                if(mysqli_stmt_execute($stmt)){
+                if (mysqli_stmt_execute($stmt)) {
+
                     $mensagem = mysqli_stmt_affected_rows($stmt) > 0
                         ? "Chamado recusado com sucesso!"
                         : "Chamado não encontrado ou não está pendente.";
                 }else{
                     $mensagem = "Erro ao recusar chamado.";
                 }//fim do if
+
+                mysqli_stmt_close($stmt);
+
+            }else{
+                $mensagem = "Erro ao preparar consulta.";
             }//fim do if
 
         }elseif($acao === "excluir"){
-
-            if ($tecnicoCodigo <= 0){
-                $mensagem = "Técnico não autenticado.";
-
-            }else{
-                $mensagem = $excluir->excluirChamado(
-                    $conexao,
-                    $codigo
-                );
-            }//fim do if
+            $mensagem = $excluir->excluirChamado(
+                $conexao,
+                $codigo
+            );
 
         }else{
             $mensagem = "Ação inválida.";
-        }//fim do else
+        }//fim do if
+    }//fim do if
+
+    $chamadosPendentes = [];
+
+    if ($conn){
+
+        $sql = "SELECT codigo, titulo, descricao, condicao, data_abertura
+                FROM chamado
+                WHERE condicao = 'aguardando atendimento'
+                ORDER BY data_abertura ASC";
+
+        $resultado = mysqli_query($conn, $sql);
+
+        if ($resultado){
+            while ($chamado = mysqli_fetch_assoc($resultado)) {
+                $chamadosPendentes[] = $chamado;
+            }//fim do while
+        }//fim do if
     }//fim do if
 ?>
 
@@ -118,7 +140,9 @@
         </nav>
 
         <div class="usuario">
-            👤 Olá, <?= htmlspecialchars($nome_funcionario) ?>
+            👤 Olá, <?= htmlspecialchars($nome_funcionario)?>
+
+            <a href="../logout.php">Sair</a>
         </div>
     </header>
 
@@ -239,14 +263,14 @@
                         ➤ &nbsp; Aceitar chamado
                     </button>
 
-                    <button class="btn-excluir"
+                    <button
+                        class="btn-excluir"
                         type="submit"
                         name="acao"
                         value="excluir"
-                        class="btn-excluir"
                         formnovalidate
                         onclick="return confirm('Deseja realmente excluir este chamado?')"
-                        >
+                    >
                         🗑 Excluir chamado
                     </button>
 

@@ -1,5 +1,7 @@
 <?php
-namespace HelpDesk\Projeto\TelasClientes;
+    namespace HelpDesk\Projeto\TelasClientes;
+
+    session_start();
 
     require_once('../DAO/conexao.php');
     require_once('../DAO/consultar.php');
@@ -7,17 +9,33 @@ namespace HelpDesk\Projeto\TelasClientes;
     use HelpDesk\Projeto\DAO\Conexao;
     use HelpDesk\Projeto\DAO\Consultar;
 
+    if (!isset($_SESSION['cliente_codigo'])) {
+        header("Location: ../index.php");
+        exit;
+    }//fim do if
+
     $conexao = new Conexao();
     $consultar = new Consultar();
 
     $mensagem = "";
-    $chamados = $consultar->listarChamados($conexao);
+
+    $clienteCodigo = (int) $_SESSION['cliente_codigo'];
+    $nome_funcionario = $_SESSION['nome_cliente'];
 
     $porPagina = 3;
-    $paginaAtual = isset($_GET['pagina']) ? max(1, (int)$_GET['pagina']) : 1;
+
+    $paginaAtual = isset($_GET['pagina'])
+        ? max(1, (int)$_GET['pagina'])
+        : 1;
+
     $offset = ($paginaAtual - 1) * $porPagina;
 
-    $chamados = $consultar->listarChamados($conexao, $porPagina, $offset);
+    $chamados = $consultar->listarChamados(
+        $conexao,
+        $porPagina,
+        $offset,
+        $clienteCodigo
+    );
 ?>
 
 <!DOCTYPE html>
@@ -43,7 +61,9 @@ namespace HelpDesk\Projeto\TelasClientes;
         </nav>
 
         <div class="usuario">
-            👤 Olá, <?= htmlspecialchars($nome_funcionario) ?>
+            👤 Olá, <?= htmlspecialchars($nome_funcionario)?>
+
+            <a href="../logout.php">Sair</a>
         </div>
     </header>
 

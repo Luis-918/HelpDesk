@@ -1,12 +1,10 @@
 <?php
-session_start();
+    session_start();
 
-$_SESSION = [];
+    $_SESSION = [];
 
-session_destroy();
+    session_destroy();
 
-header("Location: index.php");
-exit;
+    header("Location: index.php");
+    exit;
 ?>
-
-<a href="../logout.php">Sair</a>

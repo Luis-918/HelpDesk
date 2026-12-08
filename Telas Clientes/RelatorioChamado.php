@@ -1,59 +1,82 @@
 <?php
-namespace HelpDesk\Projeto\TelasClientes;
+    namespace HelpDesk\Projeto\TelasClientes;
 
     session_start();
 
-    require_once('../DAO/conexao.php');
-    require_once('../DAO/atualizar.php');
+    require_once __DIR__ . '/../DAO/conexao.php';
+    require_once __DIR__ . '/../DAO/atualizar.php';
 
     use HelpDesk\Projeto\DAO\Conexao;
     use HelpDesk\Projeto\DAO\Atualizar;
+
+    if (!isset($_SESSION['tecnico_codigo'])) {
+        header("Location: ../index.php");
+        exit;
+    }//fim do if
 
     $conexao = new Conexao();
     $atualizar = new Atualizar();
 
     $mensagem = "";
+
+    $tecnicoCodigo = (int) $_SESSION['tecnico_codigo'];
+    $nome_funcionario = $_SESSION['nome_tecnico'] ?? 'Técnico';
+
     $conn = $conexao->conectar();
-    $tecnicoCodigo = (int)($_SESSION['tecnico_codigo'] ?? 0);
 
     if ($_SERVER['REQUEST_METHOD'] === 'POST' && $conn){
 
-    $idChamado = (int)($_POST['id-chamado'] ?? 0);
-    $solucao = trim($_POST['solucao'] ?? '');
-    $observacoes = trim($_POST['observacoes'] ?? '');
+        $idChamado = (int)($_POST['id-chamado'] ?? 0);
+        $solucao = trim($_POST['solucao'] ?? '');
+        $observacoes = trim($_POST['observacoes'] ?? '');
 
         if ($idChamado > 0 && $solucao !== ""){
 
             $mensagem = $atualizar->atualizarRelatorioChamado(
                 $conexao,
                 $idChamado,
+                $tecnicoCodigo,
                 $solucao,
                 $observacoes
             );
 
         }else{
             $mensagem = "Selecione um chamado e preencha a solução.";
-        }//fim do else
-    }//fim do if
-
-$listaChamados = [];
-$chamadosPendentes = [];
-
-if ($conn) {
-    $resTodos = mysqli_query($conn, "SELECT codigo, titulo, descricao, condicao, data_abertura FROM chamado ORDER BY codigo DESC");
-    if ($resTodos){
-        while ($linha = mysqli_fetch_assoc($resTodos)){
-            $listaChamados[] = $linha;
         }//fim do if
     }//fim do if
 
-    $resPendentes = mysqli_query($conn, "SELECT codigo, titulo, descricao, condicao, data_abertura FROM chamado WHERE condicao <> 'Resolvido' ORDER BY codigo DESC");
-    if ($resPendentes){
-        while ($linha = mysqli_fetch_assoc($resPendentes)){
-            $chamadosPendentes[] = $linha;
-        }//fim do while
+    $listaChamados = [];
+    $chamadosPendentes = [];
+
+    if ($conn){
+
+        $resTodos = mysqli_query(
+            $conn,
+            "SELECT codigo, titulo, descricao, condicao, data_abertura
+            FROM chamado
+            ORDER BY codigo DESC"
+        );
+
+        if ($resTodos){
+            while ($linha = mysqli_fetch_assoc($resTodos)) {
+                $listaChamados[] = $linha;
+            }//fim do while
+        }//fim do if
+
+        $resPendentes = mysqli_query(
+            $conn,
+            "SELECT codigo, titulo, descricao, condicao, data_abertura
+            FROM chamado
+            WHERE condicao <> 'Resolvido'
+            ORDER BY codigo DESC"
+        );
+
+        if ($resPendentes){
+            while ($linha = mysqli_fetch_assoc($resPendentes)){
+                $chamadosPendentes[] = $linha;
+            }//fim do while
+        }//fim do if
     }//fim do if
-}//fim do if
 ?>
 
 <!DOCTYPE html>
@@ -79,7 +102,9 @@ if ($conn) {
         </nav>
 
         <div class="usuario">
-            👤 Olá, <?= htmlspecialchars($nome_funcionario) ?>
+            👤 Olá, <?= htmlspecialchars($nome_funcionario)?>
+
+            <a href="../logout.php">Sair</a>
         </div>
     </header>
 

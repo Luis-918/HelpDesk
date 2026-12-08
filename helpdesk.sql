@@ -10,8 +10,19 @@ create table usuarios(
     senha varchar(255) not null
 )engine = InnoDB;
 
+USE helpdesk;
+
 insert into usuarios (codigo, nome, email, senha)
 values('', 'adm','adm@exemplo.com','123');
+
+insert into usuarios (codigo, nome, email, senha)
+values('', 'luis','luism@exemplo.com','123');
+
+insert into usuarios (codigo, nome, email, senha)
+values('', 'paulo','paulo@exemplo.com','123');
+
+insert into usuarios (codigo, nome, email, senha)
+values('', 'joão','junin@exemplo.com','123');
 
 -- Clientes ou solicitantes que abrem os chamados
 create table cliente(
@@ -44,6 +55,17 @@ create table tecnico(
     departamento_codigo int not null
 )engine = InnoDB;
  
+ create table funcionario(
+    codigo int not null primary key auto_increment,
+    nome varchar(200) not null,
+    CPF_CNPJ bigint not null,
+    telefone varchar(17) not null,
+    email varchar(300) not null,
+    senha varchar(15) not null,
+    empresa varchar(150) not null,
+    data_cadastro date not null
+)engine = InnoDB;
+
 -- Categorias de problemas (ex: Hardware, Software, Acesso/Senha)
 create table categoria(
     codigo int not null primary key auto_increment,
@@ -63,7 +85,7 @@ create table chamado(
     relatorio text null,
 	observacoes text null,
     cliente_codigo int not null,
-    tecnico_codigo int not null,
+    tecnico_codigo int null,
     categoria_codigo int not null
 )engine = InnoDB;
  
@@ -232,6 +254,16 @@ delete from tecnico where codigo = 5;
 
 
 -- ==========================================
+-- TABELA FUNCIONARIO
+-- ==========================================
+select * from funcionario;
+ 
+insert into funcionario(codigo, nome, CPF_CNPJ, telefone, email, senha, empresa, data_cadastro) 
+values('', 'rafael', '98765432109','11998765432','rafael@gmail.com', '123','helpdesk', '2026-12-09');
+
+
+
+-- ==========================================
 -- TABELA CATEGORIA
 -- ==========================================
 select * from categoria;
@@ -325,14 +357,6 @@ delete from chamado where codigo = 5;
 -- TABELA INTERACAO
 -- ==========================================
 select * from interacao;
-
-DESCRIBE interacao;
-
-ALTER TABLE interacao
-MODIFY COLUMN tecnico_codigo INT NULL;
-
-ALTER TABLE interacao
-MODIFY COLUMN cliente_codigo INT NULL;
 
 -- 1º Inserir - CREATE
 -- CREATE (5 INSERTS)

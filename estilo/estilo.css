@@ -93,3 +93,23 @@ button:hover a{
         max-width: 280px;
     }
 }
+
+.usuario-logado {
+    background-color: #e8f0fe;
+    color: #1a3c70;
+    padding: 12px 20px;
+    text-align: right;
+    font-weight: bold;
+    border-radius: 5px;
+    margin-bottom: 20px;
+}
+
+.usuario-logado a {
+    color: #c0392b;
+    margin-left: 15px;
+    text-decoration: none;
+}
+
+.usuario-logado a:hover {
+    text-decoration: underline;
+}

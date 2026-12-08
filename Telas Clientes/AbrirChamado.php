@@ -1,33 +1,55 @@
 <?php
     namespace HelpDesk\Projeto\TelasClientes;
 
+    session_start();
+
     require_once('../DAO/conexao.php');
     require_once('../DAO/cadastrar.php');
 
     use HelpDesk\Projeto\DAO\Conexao;
     use HelpDesk\Projeto\DAO\Cadastrar;
 
+    if (!isset($_SESSION['cliente_codigo'])){
+        header("Location: ../index.php");
+        exit;
+    }//fim do if
+
     $conexao = new Conexao();
     $cadastrar = new Cadastrar();
 
     $mensagem = "";
-    $cliente_codigo = $_SESSION['funcionario_codigo']; //ajuste conforme o cliente logado ou existente no banco
+
+    $cliente_codigo = (int) $_SESSION['cliente_codigo'];
+    $nome_funcionario = $_SESSION['nome_cliente'];
 
     $conn = $conexao->conectar();
 
     if ($_SERVER['REQUEST_METHOD'] === 'POST' && $conn){
+
         $categoria_codigo = (int)($_POST['categoria'] ?? 0);
         $relatorio = trim($_POST['relatorio'] ?? '');
 
         if ($categoria_codigo > 0 && $relatorio !== ""){
-            $mensagem = strip_tags($cadastrar->cadastrarChamado($conexao, $relatorio, $categoria_codigo, $cliente_codigo));
+
+            $mensagem = strip_tags(
+                $cadastrar->cadastrarChamado(
+                    $conexao,
+                    $relatorio,
+                    $categoria_codigo,
+                    $cliente_codigo
+                )
+            );
+
         }else{
             $mensagem = "Preencha a categoria e o relatório.";
         }//fim do if
     }//fim do if
 
     $resultado = $conn
-        ? mysqli_query($conn, "SELECT codigo, nome FROM categoria ORDER BY nome ASC")
+        ? mysqli_query(
+            $conn,
+            "SELECT codigo, nome FROM categoria ORDER BY nome ASC"
+        )
         : false;
 ?>
 
@@ -54,6 +76,8 @@
 
     <div class="usuario">
         👤 Olá, <?= htmlspecialchars($nome_funcionario) ?>
+
+        <a href="../logout.php">Sair</a>
     </div>
 </header>
 

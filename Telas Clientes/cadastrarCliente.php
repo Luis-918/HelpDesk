@@ -9,73 +9,118 @@
 
     $conexao = new Conexao();
     $cadastrar = new Cadastrar();
+
     $mensagem = "";
+
+    if ($_SERVER['REQUEST_METHOD'] === 'POST'){
+
+        $nome          = trim($_POST['nome'] ?? '');
+        $CPF           = (int)($_POST['CPF_CNPJ'] ?? 0);
+        $telefone      = trim($_POST['telefone'] ?? '');
+        $email         = trim($_POST['email'] ?? '');
+        $senha         = $_POST['senha'] ?? '';
+        $empresa       = trim($_POST['empresa'] ?? '');
+        $data_cadastro = $_POST['data_cadastro1'] ?? '';
+
+        if(
+            $nome !== '' &&
+            $CPF > 0 &&
+            $telefone !== '' &&
+            filter_var($email, FILTER_VALIDATE_EMAIL) &&
+            $senha !== '' &&
+            $empresa !== '' &&
+            $data_cadastro !== ''
+        ){
+
+            $mensagem = $cadastrar->cadastrarCliente(
+                $conexao,
+                $nome,
+                $CPF,
+                $telefone,
+                $email,
+                $senha,
+                $empresa,
+                $data_cadastro
+            );
+
+        }else{
+            $mensagem = "Preencha todos os campos corretamente!";
+        }//fim do if
+    }//fim do if
 ?>
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cadastrar cliente</title>
+
+    <title>Cadastrar Cliente</title>
+
     <link rel="stylesheet" href="../estilo/estilo.css">
 </head>
+
 <body>
-    <div id="container-cliente">
+
+<div id="container-cliente">
+
     <h1>Cadastrar Cliente</h1>
+
+    <?php if ($mensagem !== ""): ?>
+        <p><?= htmlspecialchars($mensagem) ?></p>
+    <?php endif; ?>
+
     <form method="POST">
-        <label>Nome: </label>
-        <input type="text" id="nome" name="nome"/><br><br>
 
-        <label>CPF/CNPJ: </label>
-        <input type="text" id="CPF_CNPJ" name="CPF_CNPJ"/><br><br>
+        <label>Nome:</label>
+        <input type="text" name="nome" required>
 
-        <label>Telefone: </label>
-        <input type="text" id="telefone" name="telefone"/><br><br>
+        <br><br>
 
-        <label>Email: </label>
-        <input type="text" id="email" name="email"/><br><br>
+        <label>CPF/CNPJ:</label>
+        <input type="text" name="CPF_CNPJ" required>
 
-        <label>Senha: </label>
-        <input type="text" id="senha" name="senha"/><br><br>
+        <br><br>
 
-        <label>Empresa: </label>
-        <input type="text" id="empresa" name="empresa"/><br><br>
-        
-        <label>Data de Cadastro: </label>
-        <input type="date" id="data_cadastro1" name="data_cadastro1"/><br><br>
+        <label>Telefone:</label>
+        <input type="text" name="telefone" required>
 
-        <button type="submit">Cadastrar
-            <?php
-                if(isset($_POST['nome'])){
-                    $nome          = $_POST['nome'];
-                    $CPF           = $_POST['CPF'];
-                    $telefone      = $_POST['telefone'];    
-                    $email         = $_POST['email'];
-                    $senha         = $_POST['senha'];
-                    $empresa       = $_POST['empresa'];
-                    $data_cadastro = $_POST['data_cadastro1']; 
+        <br><br>
 
-                    $mensagem = $cadastrar->cadastrarcliente($conexao,
-                                                                    $nome,
-                                                                    $CPF,
-                                                                    $telefone,
-                                                                    $email,
-                                                                    $senha,
-                                                                    $empresa,
-                                                                    $data_cadastro);
-                }
-            ?>
+        <label>Email:</label>
+        <input type="email" name="email" required>
+
+        <br><br>
+
+        <label>Senha:</label>
+        <input type="password" name="senha" required>
+
+        <br><br>
+
+        <label>Empresa:</label>
+        <input type="text" name="empresa" required>
+
+        <br><br>
+
+        <label>Data de Cadastro:</label>
+        <input type="date" name="data_cadastro1" required>
+
+        <br><br>
+
+        <button type="submit">
+            Cadastrar
         </button>
+
     </form>
-    <?php
-        if(isset($_POST['nome'])){
-            echo $mensagem;
-        }else{
-            echo "<br>Preencha os campos!";
-        }
-    ?>
+
     <br><br>
-    <button><a href="../index.php">Voltar</a></button>
-    </div>
+
+    <button type="button" onclick="window.location.href='../index.php'">
+        Voltar
+    </button>
+
+</div>
+
 </body>
 </html>
